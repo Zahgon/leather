@@ -40,95 +40,95 @@ def to_year_count(d):
     """
     date > n years
     """
-    return d.year
+    pass
 
 
 def from_year_count(n, t=date):
     """
     n years > date
     """
-    return t(n, 1, 1)
+    pass
 
 
 def to_month_count(d):
     """
     date > n months
     """
-    return (d.year * 12) + d.month
+    pass
 
 
 def from_month_count(n, t=date):
     """
     n months > date
     """
-    return t(n // 12, (n % 12) + 1, 1)
+    pass
 
 
 def to_day_count(d):
     """
     date > n days
     """
-    return (d - type(d).min).days
+    pass
 
 
 def from_day_count(n, t=date):
     """
     n days > date
     """
-    return t.min + timedelta(days=n)
+    pass
 
 
 def to_hour_count(d):
     """
     date > n hours
     """
-    return (d - datetime.min).total_seconds() / (60 * 60)
+    pass
 
 
 def from_hour_count(n, t=datetime):
     """
     n hours > date
     """
-    return t.min + timedelta(hours=n)
+    pass
 
 
 def to_minute_count(d):
     """
     date > n minutes
     """
-    return (d - datetime.min).total_seconds() / 60
+    pass
 
 
 def from_minute_count(n, t=datetime):
     """
     n minutes > date
     """
-    return t.min + timedelta(minutes=n)
+    pass
 
 
 def to_second_count(d):
     """
     date > n seconds
     """
-    return (d - datetime.min).total_seconds()
+    pass
 
 
 def from_second_count(n, t=datetime):
     """
     n seconds > date
     """
-    return t.min + timedelta(seconds=n)
+    pass
 
 
 def to_microsecond_count(d):
     """
     date > n microseconds
     """
-    return (d - datetime.min).total_seconds() * 1000
+    pass
 
 
 def from_microsecond_count(n, t=datetime):
     """
     n microseconds > date
     """
-    return t.min + timedelta(microseconds=n)
+    pass

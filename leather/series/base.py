@@ -52,66 +52,47 @@ class Series:
         """
         Process a user-specified data key and convert to a function if needed.
         """
-        if callable(key):
-            return key
-        return lambda row, index: row[key]
+        pass
 
     def _infer_type(self, dimension):
         """
         Infer the datatype of this column by sampling the data.
         """
-        key = self._keys[dimension]
-
-        for i, row in enumerate(self._data):
-            v = key(row, i)
-
-            if v is not None:
-                break
-
-        if v is None:
-            raise ValueError('All values in %s dimension are null.' % DIMENSION_NAMES[dimension])
-
-        return DataType.infer(v)
+        pass
 
     @property
     def name(self):
-        return self._name
+        pass
 
     def data_type(self, dimension):
         """
         Return the data type for a dimension of this series.
         """
-        return self._types[dimension]
+        pass
 
     def data(self):
         """
         Return data for this series.
         """
-        x = self._keys[X]
-        y = self._keys[Y]
-
-        for i, row in enumerate(self._data):
-            yield Datum(i, x(row, i), y(row, i), None, row)
+        pass
 
     def values(self, dimension):
         """
         Get a flattened list of values for a given dimension of the data.
         """
-        key = self._keys[dimension]
-
-        return [key(row, i) for i, row in enumerate(self._data)]
+        pass
 
     def min(self, dimension):
         """
         Compute the minimum value of a given dimension.
         """
-        return min(v for v in self.values(dimension) if v is not None)
+        pass
 
     def max(self, dimension):
         """
         Compute the minimum value of a given dimension.
         """
-        return max(v for v in self.values(dimension) if v is not None)
+        pass
 
 
 def key_function(row, index):

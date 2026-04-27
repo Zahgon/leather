@@ -29,59 +29,16 @@ class Dots(Shape):
         """
         Verify this shape can be used to render a given series.
         """
-        if series.data_type(X) is Text or series.data_type(Y) is Text:
-            raise ValueError('Dots do not support Text values.')
-
-        return True
+        pass
 
     def to_svg(self, width, height, x_scale, y_scale, series, palette):
         """
         Render dots to SVG elements.
         """
-        group = ET.Element('g')
-        group.set('class', 'series dots')
-
-        default_colors = defaultdict(lambda: next(palette))
-
-        for d in series.data():
-            if d.x is None or d.y is None:
-                continue
-
-            proj_x = x_scale.project(d.x, 0, width)
-            proj_y = y_scale.project(d.y, height, 0)
-
-            if callable(self._fill_color):
-                fill_color = self._fill_color(d)
-            elif self._fill_color:
-                fill_color = self._fill_color
-            else:
-                fill_color = default_colors[d.z]
-
-            if callable(self._radius):
-                radius = self._radius(d)
-            else:
-                radius = self._radius
-
-            group.append(ET.Element(
-                'circle',
-                cx=str(proj_x),
-                cy=str(proj_y),
-                r=str(radius),
-                fill=fill_color
-            ))
-
-        return group
+        pass
 
     def legend_to_svg(self, series, palette):
         """
         Render the legend entries for these shapes.
         """
-        items = []
-
-        if isinstance(series, CategorySeries):
-            for category in series.categories():
-                items.extend(Shape.legend_to_svg(self, DummySeries(category), palette))
-        else:
-            items.extend(Shape.legend_to_svg(self, series, palette))
-
-        return items
+        pass

@@ -26,69 +26,16 @@ class Line(Shape):
         """
         Verify this shape can be used to render a given series.
         """
-        if isinstance(series, CategorySeries):
-            raise ValueError('Line can not be used to render CategorySeries.')
-
-        if series.data_type(X) is Text or series.data_type(Y) is Text:
-            raise ValueError('Line does not support Text values.')
+        pass
 
     def _new_path(self, stroke_color):
         """
         Start a new path.
         """
-        path = ET.Element(
-            'path',
-            stroke=stroke_color,
-            fill='none'
-        )
-        path.set('stroke-width', str(self._width))
-        if self._stroke_dasharray != 'none':
-            path.set('stroke-dasharray', self._stroke_dasharray)
-
-        return path
+        pass
 
     def to_svg(self, width, height, x_scale, y_scale, series, palette):
         """
         Render lines to SVG elements.
         """
-        group = ET.Element('g')
-        group.set('class', 'series lines')
-
-        if self._stroke_color:
-            stroke_color = self._stroke_color
-        else:
-            stroke_color = next(palette)
-
-        path = self._new_path(stroke_color)
-        path_d = []
-
-        for d in series.data():
-            if d.x is None or d.y is None:
-                if path_d:
-                    path.set('d', ' '.join(path_d))
-                    group.append(path)
-
-                path_d = []
-                path = self._new_path(stroke_color)
-
-                continue
-
-            proj_x = x_scale.project(d.x, 0, width)
-            proj_y = y_scale.project(d.y, height, 0)
-
-            if not path_d:
-                command = 'M'
-            else:
-                command = 'L'
-
-            path_d.extend([
-                command,
-                str(proj_x),
-                str(proj_y)
-            ])
-
-        if path_d:
-            path.set('d', ' '.join(path_d))
-            group.append(path)
-
-        return group
+        pass

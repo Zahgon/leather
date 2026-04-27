@@ -8,11 +8,7 @@ class DataType:
     """
     @classmethod
     def infer(cls, v):
-        for t in [DateTime, Date, Number, Text]:
-            if isinstance(v, t.types):
-                return t
-
-        raise TypeError('No data type available for %s' % type(v))
+        pass
 
 
 class Date(DataType):

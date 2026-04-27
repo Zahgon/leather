@@ -28,15 +28,13 @@ class Temporal(Scale):
         Return :code:`True` if a given value is contained within this scale's
         domain.
         """
-        return self._data_min <= v <= self._data_max
+        pass
 
     def project(self, value, range_min, range_max):
         """
         Project a value in this scale's domain to a target range.
         """
-        pos = (value - self._ticker.min) / (self._ticker.max - self._ticker.min)
-
-        return ((range_max - range_min) * pos) + range_min
+        pass
 
     def project_interval(self, value, range_min, range_max):
         """
@@ -49,7 +47,7 @@ class Temporal(Scale):
         """
         Generate a series of ticks for this scale.
         """
-        return self._ticker.ticks
+        pass
 
     def format_tick(self, value, i, count):
         """
@@ -58,4 +56,4 @@ class Temporal(Scale):
         This method is used as a default which will be ignored if the user
         provides a custom tick formatter to the axis.
         """
-        return self._ticker.format_tick(value)
+        pass

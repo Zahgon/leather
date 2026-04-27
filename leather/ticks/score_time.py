@@ -87,77 +87,17 @@ class ScoreTimeTicker(ScoreTicker):
         """
         Implements the tick-finding algorithm.
         """
-        delta = self._unit_max - self._unit_min
-
-        interval_guess = int(math.ceil(delta / (DEFAULT_TICKS - 1)))
-
-        candidate_intervals = []
-
-        candidate_intervals.append(interval_guess)
-        candidate_intervals.append(interval_guess - 1)
-        candidate_intervals.append(interval_guess + 1)
-
-        if 0 in candidate_intervals:
-            candidate_intervals.remove(0)
-
-        candidate_ticks = []
-
-        for interval in candidate_intervals:
-            ticks = []
-            ticks.append(int(math.floor(self._unit_min / interval)) * interval)
-
-            tick_num = 1
-
-            while ticks[tick_num - 1] < self._unit_max:
-                t = ticks[0] + (interval * tick_num)
-
-                ticks.append(t)
-                tick_num += 1
-
-            # Throw out sequences that are too short or too long
-            if len(ticks) < MIN_TICK_COUNT or len(ticks) > MAX_TICK_COUNT:
-                continue
-
-            candidate_ticks.append({
-                'interval': interval,
-                'ticks': ticks,
-                'score': self._score(interval, ticks)
-            })
-
-        # Order by best score, using number of ticks as a tie-breaker
-        best = sorted(candidate_ticks, key=lambda c: (c['score']['total'], len(c['ticks'])))
-        ticks = best[0]['ticks']
-
-        return [self._from_unit(t) for t in ticks]
+        pass
 
     def _score(self, interval, ticks):
         """
         Score a given tick sequence based on several criteria. This method returns
         discrete scoring components for easier debugging.
         """
-        s = {
-            'pct_waste': 0,
-            'interval_penalty': 0,
-            'len_penalty': 0,
-            'total': 0
-        }
-
-        # Penalty for wasted scale space
-        waste = (self._unit_min - ticks[0]) + (ticks[-1] - self._unit_max)
-        pct_waste = waste / (self._unit_max - self._unit_min)
-
-        s['pct_waste'] = pow(10, pct_waste)
-
-        # Penalty for too many ticks
-        if len(ticks) > 5:
-            s['len_penalty'] = (len(ticks) - 5)
-
-        s['total'] = s['pct_waste'] + s['interval_penalty'] + s['len_penalty']
-
-        return s
+        pass
 
     def format_tick(self, tick):
         """
         Format a tick using the inferred time formatting.
         """
-        return tick.strftime(self._fmt)
+        pass

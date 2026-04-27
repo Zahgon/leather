@@ -60,115 +60,32 @@ class ScoreTicker(Ticker):
 
     @property
     def ticks(self):
-        return self._ticks
+        pass
 
     @property
     def min(self):
-        return self._min
+        pass
 
     @property
     def max(self):
-        return self._max
+        pass
 
     def _find_ticks(self):
         """
         Implements the tick-finding algorithm.
         """
-        force_zero = self._domain_min < ZERO and self._domain_max > ZERO
-
-        interval_guess = abs(self._domain_max - self._domain_min) / (DEFAULT_TICKS - 1)
-        magnitude = interval_guess.log10().to_integral_exact(rounding=ROUND_CEILING)
-
-        candidate_intervals = []
-
-        for interval in INTERVALS:
-            candidate_intervals.append((interval, interval * pow(TEN, magnitude)))
-            candidate_intervals.append((interval, interval * pow(TEN, magnitude - 1)))
-            candidate_intervals.append((interval, interval * pow(TEN, magnitude + 1)))
-
-        candidate_ticks = []
-
-        for base_interval, interval in candidate_intervals:
-            ticks = []
-
-            if force_zero:
-                min_steps = (abs(self._domain_min) / interval).to_integral_exact(rounding=ROUND_CEILING)
-                ticks.append(
-                    self._round_tick(-min_steps * interval)
-                )
-            else:
-                ticks.append(
-                    self._round_tick((self._domain_min / interval).to_integral_exact(rounding=ROUND_FLOOR) * interval)
-                )
-
-            tick_num = 1
-
-            while ticks[tick_num - 1] < self._domain_max:
-                t = self._round_tick(ticks[0] + (interval * tick_num))
-
-                ticks.append(t)
-                tick_num += 1
-
-            # Throw out sequences that are too short or too long
-            if len(ticks) < MIN_TICK_COUNT or len(ticks) > MAX_TICK_COUNT:
-                continue
-
-            candidate_ticks.append({
-                'base_interval': base_interval,
-                'interval': interval,
-                'ticks': ticks,
-                'score': self._score(base_interval, interval, ticks)
-            })
-
-        # Order by best score, using number of ticks as a tie-breaker
-        best = sorted(candidate_ticks, key=lambda c: (c['score']['total'], len(c['ticks'])))
-
-        return best[0]['ticks']
+        pass
 
     def _score(self, base_interval, interval, ticks):
         """
         Score a given tick sequence based on several criteria. This method returns
         discrete scoring components for easier debugging.
         """
-        s = {
-            'pct_waste': 0,
-            'interval_penalty': 0,
-            'len_penalty': 0,
-            'total': 0
-        }
-
-        # Penalty for wasted scale space
-        waste = (self._domain_min - ticks[0]) + (ticks[-1] - self._domain_max)
-        pct_waste = waste / (self._domain_max - self._domain_min)
-
-        s['pct_waste'] = pow(10, pct_waste)
-
-        # Penalty for choosing less optimal tick intervals
-        if base_interval in BEST_INTERVALS:
-            pass
-        elif base_interval in WORST_INTERVALS:
-            s['interval_penalty'] = 2
-        else:
-            s['interval_penalty'] = 1
-
-        # Penalty for too many ticks
-        if len(ticks) > 5:
-            s['len_penalty'] = (len(ticks) - 5)
-
-        s['total'] = s['pct_waste'] + s['interval_penalty'] + s['len_penalty']
-
-        return s
+        pass
 
     def _round_tick(self, t):
         """
         Round a tick to 0-3 decimal places, if the remaining digits do not
         appear to be significant.
         """
-        for r in range(0, 4):
-            exp = pow(Decimal(10), Decimal(-r))
-            quantized = t.quantize(exp)
-
-            if isclose(t, quantized):
-                return quantized
-
-        return t
+        pass

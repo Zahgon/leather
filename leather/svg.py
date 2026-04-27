@@ -13,22 +13,21 @@ def stringify(root):
     """
     Convert an SVG XML tree to a unicode string.
     """
-    return ET.tostring(root, encoding='unicode')
+    pass
 
 
 def save(f, root):
     """
     Save an SVG XML tree to a file.
     """
-    f.write(HEADER)
-    f.write(stringify(root))
+    pass
 
 
 def translate(x, y):
     """
     Generate an SVG transform statement representing a simple translation.
     """
-    return 'translate(%i %i)' % (x, y)
+    pass
 
 
 def rotate(deg, x, y):
@@ -36,4 +35,4 @@ def rotate(deg, x, y):
     Generate an SVG transform statement representing rotation around a given
     point.
     """
-    return 'rotate(%i %i %i)' % (deg, x, y)
+    pass
